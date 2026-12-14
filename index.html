@@ -4,53 +4,66 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>리마일 추천 여행 모아보기</title>
-<meta name="description" content="리마일 릴스에서 소개한 여행 상품을 번호 순서대로 모아 뒀어요.">
+<meta name="description" content="리마일 릴스에서 소개한 기차여행·숙소를 번호 순서대로 모아 뒀어요.">
 <meta name="robots" content="noindex">
 <meta property="og:title" content="리마일 추천 여행 모아보기">
-<meta property="og:description" content="릴스에서 소개한 여행 상품을 번호로 찾아보세요.">
-<meta property="og:image" content="https://bining0325.github.io/remile-link/img/03.jpg">
+<meta property="og:description" content="릴스에서 소개한 기차여행·숙소를 번호로 찾아보세요.">
+<meta property="og:image" content="https://bining0325.github.io/remile-link/img/06.jpg">
 <meta property="og:url" content="https://bining0325.github.io/remile-link/">
 <link rel="icon" href="img/logo.png">
+<!-- 이 파일은 template.html 과 items.json 으로 build.py 가 만든다. index.html 을 직접 고치지 않는다. -->
 <style>
-  :root { --ink:#0a0a0a; --ink2:#262626; --muted:#5f5f5f; --line:#dbdbdb; --hair:#efefef;
-    --bg2:#f7f7f7; --blue:#2f6eb5; --blue-ink:#245a96; --soft:#eef4fb; }
+  :root { --ink:#0a0a0a; --ink2:#262626; --muted:#5f5f5f; --line:#dbdbdb; --hair:#ececec;
+    --bg2:#f2f3f5; --blue:#2f6eb5; --blue-ink:#245a96; }
   * { box-sizing:border-box; }
   html { -webkit-text-size-adjust:100%; }
   body { margin:0; background:var(--bg2); color:var(--ink); word-break:keep-all; overflow-wrap:anywhere;
     font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif; }
-  .wrap { max-width:520px; margin:0 auto; min-height:100vh; background:#fff; }
-  .notice { margin:0; background:var(--bg2); color:var(--ink2); font-size:13px; line-height:1.55;
-    padding:12px 16px; border-bottom:1px solid var(--hair); }
-  header { padding:28px 16px 8px; text-align:center; }
-  .logo { width:84px; height:84px; border-radius:22px; display:block; margin:0 auto 14px; }
-  h1 { margin:0 0 6px; font-size:22px; letter-spacing:-0.3px; }
-  .lead { margin:0 auto; max-width:30em; color:var(--muted); font-size:14px; line-height:1.55; }
-  .links { display:flex; gap:8px; justify-content:center; margin:16px 0 0; flex-wrap:wrap; }
-  .links a { font-size:14px; font-weight:600; color:var(--blue-ink); text-decoration:none;
-    border:1px solid var(--line); border-radius:10px; padding:10px 14px; min-height:40px; }
-  .search { padding:18px 16px 4px; }
+  .wrap { max-width:560px; margin:0 auto; min-height:100vh; }
+  .notice { margin:0; background:#e9eaed; color:var(--ink2); font-size:12.5px; line-height:1.55; padding:10px 16px; }
+  header { background:#fff; padding:26px 16px 22px; text-align:center; }
+  .logo { width:96px; height:96px; border-radius:50%; object-fit:cover; display:block; margin:0 auto 12px; }
+  h1 { margin:0 0 8px; font-size:19px; letter-spacing:-0.3px; }
+  .lead { margin:0 auto; max-width:30em; color:var(--ink2); font-size:14.5px; line-height:1.55; }
+  .links { display:flex; gap:8px; justify-content:center; margin:14px 0 0; flex-wrap:wrap; }
+  .links a { font-size:13.5px; font-weight:600; color:var(--blue-ink); text-decoration:none;
+    border:1px solid var(--line); border-radius:999px; padding:8px 14px; background:#fff; }
+  .search { display:flex; gap:8px; padding:22px 16px 6px; }
   .search label { position:absolute; left:-9999px; }
-  .search input { width:100%; font:inherit; font-size:16px; padding:12px 14px; min-height:46px;
-    border:1px solid var(--line); border-radius:10px; background:#fff; color:var(--ink); }
-  .search input:focus-visible, a:focus-visible { outline:2px solid var(--blue); outline-offset:2px; }
-  h2 { font-size:15px; margin:22px 16px 2px; }
-  .count { color:var(--muted); font-weight:400; }
-  ul { list-style:none; margin:0; padding:0 16px 8px; }
+  .search input { flex:1; font:inherit; font-size:16px; padding:12px 14px; min-height:48px;
+    border:1px solid #c9ccd1; border-radius:6px; background:#fff; color:var(--ink); }
+  .search input:focus-visible, a:focus-visible, button:focus-visible { outline:2px solid var(--blue); outline-offset:2px; }
+  .shelf { margin:22px 0 0; }
+  .sh { display:flex; align-items:center; justify-content:space-between; padding:0 16px 10px; }
+  h2 { font-size:17px; margin:0; letter-spacing:-0.2px; }
+  .more { font:inherit; font-size:13.5px; color:var(--muted); background:none; border:0; padding:8px 0 8px 12px; cursor:pointer; }
+  .row { display:flex; gap:10px; overflow-x:auto; padding:0 16px 6px; scroll-snap-type:x mandatory; scrollbar-width:none; }
+  .row::-webkit-scrollbar { display:none; }
+  .card { flex:0 0 150px; scroll-snap-align:start; background:#fff; border:1px solid var(--hair); border-radius:8px;
+    padding:10px; text-decoration:none; color:inherit; display:flex; flex-direction:column; gap:8px; }
+  .card img { width:100%; height:auto; aspect-ratio:1; object-fit:cover; display:block; background:var(--hair); }
+  .ct { font-size:14.5px; line-height:1.4; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; min-height:2.8em; }
+  .cp { font-size:13.5px; font-weight:700; color:var(--ink2); }
+  .shelf.open .row { flex-wrap:wrap; overflow:visible; scroll-snap-type:none; }
+  .shelf.open .card { flex:0 0 calc((100% - 20px) / 3); }
+  @media (max-width:420px) { .shelf.open .card { flex:0 0 calc((100% - 10px) / 2); } }
+  .list { background:#fff; margin:26px 0 0; padding:18px 0 4px; }
+  .list h2 { padding:0 16px; }
+  .count { color:var(--muted); font-weight:400; font-size:14px; }
+  ul { list-style:none; margin:6px 0 0; padding:0 16px; }
   li { border-bottom:1px solid var(--hair); }
   li:last-child { border-bottom:0; }
   a.item { display:flex; gap:14px; align-items:center; text-decoration:none; color:inherit; padding:14px 0; }
-  .thumb { width:88px; height:88px; border-radius:10px; object-fit:cover; flex:none; background:var(--hair); }
+  .thumb { width:88px; height:88px; border-radius:8px; object-fit:cover; flex:none; background:var(--hair); }
   .body { min-width:0; flex:1; }
   .num { font-size:13px; font-weight:700; color:var(--blue-ink); }
-  .title { font-size:16px; font-weight:700; line-height:1.35; margin:2px 0 4px; }
+  .title { font-size:15.5px; font-weight:700; line-height:1.35; margin:2px 0 4px; }
   .desc { font-size:13px; color:var(--muted); line-height:1.45; margin:0 0 4px; }
   .price { font-size:14px; font-weight:700; margin:0; }
   .price small { font-weight:400; color:var(--muted); }
-  .go { flex:none; font-size:13px; font-weight:700; color:#fff; background:var(--blue);
-    border-radius:10px; padding:10px 12px; white-space:nowrap; }
-  .empty { padding:28px 16px; color:var(--muted); font-size:14px; text-align:center; }
-  footer { margin-top:18px; padding:18px 16px 28px; border-top:1px solid var(--hair);
-    color:var(--muted); font-size:12.5px; line-height:1.65; }
+  .go { flex:none; font-size:13px; font-weight:700; color:#fff; background:var(--blue); border-radius:8px; padding:10px 12px; white-space:nowrap; }
+  .empty { padding:24px 16px; color:var(--muted); font-size:14px; text-align:center; }
+  footer { padding:18px 16px 30px; color:var(--muted); font-size:12.5px; line-height:1.65; }
   @media (max-width:360px) { .thumb { width:72px; height:72px; } .go { display:none; } }
 </style>
 </head>
@@ -58,9 +71,9 @@
 <div class="wrap">
   <p class="notice">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
   <header>
-    <img class="logo" src="img/logo.png" alt="리마일 로고" width="84" height="84">
+    <img class="logo" src="img/logo.png" alt="리마일 로고" width="96" height="96">
     <h1>리마일 추천 여행</h1>
-    <p class="lead">인스타그램 @remile.kr 릴스에서 소개한 여행 상품이에요. 번호는 릴스에 나온 순서예요.</p>
+    <p class="lead">릴스에서 소개한 기차여행·숙소를 모았어요. 번호는 릴스에 나온 순서예요.</p>
     <div class="links">
       <a href="https://www.instagram.com/remile.kr/" target="_blank" rel="noopener">인스타그램</a>
       <a href="https://remile.app/" target="_blank" rel="noopener">REMILE 앱</a>
@@ -68,68 +81,41 @@
   </header>
   <div class="search">
     <label for="q">상품 찾기</label>
-    <input id="q" type="search" placeholder="번호나 지역으로 찾기 (예: 2, 강릉, 눈꽃)" autocomplete="off">
+    <input id="q" type="search" placeholder="릴스 번호나 지역으로 찾기 (예: 5, 양양, 눈꽃)" autocomplete="off">
   </div>
-  <h2>소개한 상품 <span class="count" id="count"></span></h2>
-  <ul id="list">
-    <!-- 스크립트가 꺼져 있어도 보이도록 목록을 그대로 적어 둡니다. 편이 늘면 li를 맨 위에 추가합니다. -->
-    <li data-key="3 03 덕유산 무주 구천동 향적봉 설천봉 곤돌라 곤도라 눈꽃 상고대 KTX 기차 금산 겨울 산">
-      <a class="item" href="https://link.coupang.com/a/jlSlaEXEsu" target="_blank" rel="noopener sponsored nofollow">
-        <img class="thumb" src="img/03.jpg" width="88" height="88" loading="lazy" alt="눈 덮인 산을 오르는 곤돌라 (AI로 만든 연출 이미지)">
-        <div class="body">
-          <span class="num">03</span>
-          <p class="title">덕유산 눈꽃 KTX 당일여행</p>
-          <p class="desc">서울역 07:50 집결 · KTX+곤돌라+점심 포함<br>눈꽃은 날씨에 따라 달라요</p>
-          <p class="price">119,000원부터 <small>대인, 월~목. 12/10 확인</small></p>
-        </div>
-        <span class="go">보러 가기</span>
-      </a>
-    </li>
-    <li data-key="2 02 인제 원대리 자작나무숲 자작나무 속초 중앙시장 양양 낙산사 낙산해변 버스 당일 겨울 숲">
-      <a class="item" href="https://link.coupang.com/a/jlSgpYxVIa" target="_blank" rel="noopener sponsored nofollow">
-        <img class="thumb" src="img/02.jpg" width="88" height="88" loading="lazy" alt="눈 쌓인 자작나무를 올려다본 모습 (AI로 만든 연출 이미지)">
-        <div class="body">
-          <span class="num">02</span>
-          <p class="title">인제 자작나무숲 당일여행</p>
-          <p class="desc">광화문 07:00 출발 · 속초중앙시장·낙산사<br>숲까지 3.2km 걸어요 · 겨울엔 아이젠 필수</p>
-          <p class="price">37,000원 <small>1인, 12/10 확인. 날짜마다 달라요</small></p>
-        </div>
-        <span class="go">보러 가기</span>
-      </a>
-    </li>
-    <li data-key="1 01 강릉 묵호 동해 안목해변 기차 열차 당일 버스 겨울 바다">
-      <a class="item" href="https://link.coupang.com/a/jhvsIquYiO" target="_blank" rel="noopener sponsored nofollow">
-        <img class="thumb" src="img/01.jpg" width="88" height="88" loading="lazy" alt="눈 쌓인 해안 선로를 달리는 열차 (AI로 만든 연출 이미지)">
-        <div class="body">
-          <span class="num">01</span>
-          <p class="title">강릉 해안선열차 당일여행</p>
-          <p class="desc">광화문 07:00 출발 · 버스+기차 · 묵호·안목해변<br>점심·입장료는 따로</p>
-          <p class="price">38,900원 <small>1인, 12/10 확인. 날짜마다 달라요</small></p>
-        </div>
-        <span class="go">보러 가기</span>
-      </a>
-    </li>
-  </ul>
-  <p class="empty" id="empty" hidden>찾는 상품이 없어요. 번호나 지역 이름을 다시 확인해 주세요.</p>
+  <div id="shelves"><section class="shelf" id="s-all"><div class="sh"><h2>릴스 번호순 (최신이 위)</h2><button type="button" class="more" aria-expanded="false" aria-controls="r-all">펼쳐보기</button></div><div class="row" id="r-all"><a class="card" href="https://link.coupang.com/a/jqAaUy6fqC" target="_blank" rel="noopener sponsored nofollow"><img src="img/06.jpg" width="480" height="480" loading="lazy" alt="눈 덮인 협곡을 달리는 열차 (AI로 만든 연출 이미지)"><span class="ct">06. 창밖이 온통 눈, 눈꽃열차</span><span class="cp">44,900원</span></a><a class="card" href="https://link.coupang.com/a/jqz9OV1HZA" target="_blank" rel="noopener sponsored nofollow"><img src="img/05.jpg" width="480" height="480" loading="lazy" alt="김이 오르는 실내 온천 (AI로 만든 연출 이미지)"><span class="ct">05. 일본 온천 아니고 양양?!</span><span class="cp">120,000원</span></a><a class="card" href="https://link.coupang.com/a/jqz5I8VPxc" target="_blank" rel="noopener sponsored nofollow"><img src="img/04.jpg" width="480" height="480" loading="lazy" alt="크리스마스 장식이 된 눈 덮인 기차역 (AI로 만든 연출 이미지)"><span class="ct">04. 기차 타고 가는 산타마을</span><span class="cp">125,000원</span></a><a class="card" href="https://link.coupang.com/a/jlSlaEXEsu" target="_blank" rel="noopener sponsored nofollow"><img src="img/03.jpg" width="480" height="480" loading="lazy" alt="눈 덮인 산을 오르는 곤돌라 (AI로 만든 연출 이미지)"><span class="ct">03. 알프스 아니고 덕유산?!</span><span class="cp">119,000원부터</span></a><a class="card" href="https://link.coupang.com/a/jlSgpYxVIa" target="_blank" rel="noopener sponsored nofollow"><img src="img/02.jpg" width="480" height="480" loading="lazy" alt="눈 쌓인 자작나무를 올려다본 모습 (AI로 만든 연출 이미지)"><span class="ct">02. 북유럽 아니고 강원도?!</span><span class="cp">37,000원</span></a><a class="card" href="https://link.coupang.com/a/jhvsIquYiO" target="_blank" rel="noopener sponsored nofollow"><img src="img/01.jpg" width="480" height="480" loading="lazy" alt="눈 쌓인 해안 선로를 달리는 열차 (AI로 만든 연출 이미지)"><span class="ct">01. 창밖이 전부 바다인 기차</span><span class="cp">38,900원</span></a></div></section><section class="shelf" id="s-train"><div class="sh"><h2>🚆 기차 타고 당일여행</h2><button type="button" class="more" aria-expanded="false" aria-controls="r-train">펼쳐보기</button></div><div class="row" id="r-train"><a class="card" href="https://link.coupang.com/a/jqAaUy6fqC" target="_blank" rel="noopener sponsored nofollow"><img src="img/06.jpg" width="480" height="480" loading="lazy" alt="눈 덮인 협곡을 달리는 열차 (AI로 만든 연출 이미지)"><span class="ct">06. 창밖이 온통 눈, 눈꽃열차</span><span class="cp">44,900원</span></a><a class="card" href="https://link.coupang.com/a/jqz5I8VPxc" target="_blank" rel="noopener sponsored nofollow"><img src="img/04.jpg" width="480" height="480" loading="lazy" alt="크리스마스 장식이 된 눈 덮인 기차역 (AI로 만든 연출 이미지)"><span class="ct">04. 기차 타고 가는 산타마을</span><span class="cp">125,000원</span></a><a class="card" href="https://link.coupang.com/a/jlSlaEXEsu" target="_blank" rel="noopener sponsored nofollow"><img src="img/03.jpg" width="480" height="480" loading="lazy" alt="눈 덮인 산을 오르는 곤돌라 (AI로 만든 연출 이미지)"><span class="ct">03. 알프스 아니고 덕유산?!</span><span class="cp">119,000원부터</span></a><a class="card" href="https://link.coupang.com/a/jhvsIquYiO" target="_blank" rel="noopener sponsored nofollow"><img src="img/01.jpg" width="480" height="480" loading="lazy" alt="눈 쌓인 해안 선로를 달리는 열차 (AI로 만든 연출 이미지)"><span class="ct">01. 창밖이 전부 바다인 기차</span><span class="cp">38,900원</span></a></div></section><section class="shelf" id="s-onsen"><div class="sh"><h2>♨️ 온천 숙소</h2><button type="button" class="more" aria-expanded="false" aria-controls="r-onsen">펼쳐보기</button></div><div class="row" id="r-onsen"><a class="card" href="https://link.coupang.com/a/jqz9OV1HZA" target="_blank" rel="noopener sponsored nofollow"><img src="img/05.jpg" width="480" height="480" loading="lazy" alt="김이 오르는 실내 온천 (AI로 만든 연출 이미지)"><span class="ct">05. 일본 온천 아니고 양양?!</span><span class="cp">120,000원</span></a></div></section><section class="shelf" id="s-snow"><div class="sh"><h2>❄️ 눈꽃·겨울 숲</h2><button type="button" class="more" aria-expanded="false" aria-controls="r-snow">펼쳐보기</button></div><div class="row" id="r-snow"><a class="card" href="https://link.coupang.com/a/jqAaUy6fqC" target="_blank" rel="noopener sponsored nofollow"><img src="img/06.jpg" width="480" height="480" loading="lazy" alt="눈 덮인 협곡을 달리는 열차 (AI로 만든 연출 이미지)"><span class="ct">06. 창밖이 온통 눈, 눈꽃열차</span><span class="cp">44,900원</span></a><a class="card" href="https://link.coupang.com/a/jqz5I8VPxc" target="_blank" rel="noopener sponsored nofollow"><img src="img/04.jpg" width="480" height="480" loading="lazy" alt="크리스마스 장식이 된 눈 덮인 기차역 (AI로 만든 연출 이미지)"><span class="ct">04. 기차 타고 가는 산타마을</span><span class="cp">125,000원</span></a><a class="card" href="https://link.coupang.com/a/jlSlaEXEsu" target="_blank" rel="noopener sponsored nofollow"><img src="img/03.jpg" width="480" height="480" loading="lazy" alt="눈 덮인 산을 오르는 곤돌라 (AI로 만든 연출 이미지)"><span class="ct">03. 알프스 아니고 덕유산?!</span><span class="cp">119,000원부터</span></a><a class="card" href="https://link.coupang.com/a/jlSgpYxVIa" target="_blank" rel="noopener sponsored nofollow"><img src="img/02.jpg" width="480" height="480" loading="lazy" alt="눈 쌓인 자작나무를 올려다본 모습 (AI로 만든 연출 이미지)"><span class="ct">02. 북유럽 아니고 강원도?!</span><span class="cp">37,000원</span></a></div></section></div>
+  <section class="list">
+    <h2 id="lt">전체 목록 <span class="count" id="count"></span></h2>
+    <ul id="list"><li data-key="6 06 창밖이 온통 눈, 눈꽃열차 영월~태백 환상선 눈꽃열차 당일여행 영월 태백 환상선 눈꽃열차 무궁화 선돌 청령포 장릉 황지연못 서부시장 버스 당일 겨울 기차 눈"><a class="item" href="https://link.coupang.com/a/jqAaUy6fqC" target="_blank" rel="noopener sponsored nofollow"><img class="thumb" src="img/06.jpg" width="88" height="88" loading="lazy" alt="눈 덮인 협곡을 달리는 열차 (AI로 만든 연출 이미지)"><div class="body"><span class="num">06</span><p class="title">영월~태백 환상선 눈꽃열차 당일여행</p><p class="desc">광화문·잠실 출발 · 선돌·청령포·장릉·황지연못 · 점심은 각자</p><p class="price">44,900원 <small>1인, 12/13 확인. 날짜마다 달라요</small></p></div><span class="go">보러 가기</span></a></li><li data-key="5 05 일본 온천 아니고 양양?! 양양 더 앤 리조트 호텔&amp;스파 (실내 온천 2인 포함) 양양 더앤 리조트 호텔 스파 온천 스파온 가든온 남애 휴휴암 숙소 1박 온천"><a class="item" href="https://link.coupang.com/a/jqz9OV1HZA" target="_blank" rel="noopener sponsored nofollow"><img class="thumb" src="img/05.jpg" width="88" height="88" loading="lazy" alt="김이 오르는 실내 온천 (AI로 만든 연출 이미지)"><div class="body"><span class="num">05</span><p class="title">양양 더 앤 리조트 호텔&amp;스파 (실내 온천 2인 포함)</p><p class="desc">실내 온천 2인 포함 객실 · 남애3리 해수욕장 1.4km · 대부분 환불불가 요금</p><p class="price">120,000원 <small>1박 2인, 12/13~14 기준. 날짜마다 달라요</small></p></div><span class="go">보러 가기</span></a></li><li data-key="4 04 기차 타고 가는 산타마을 백두대간 협곡열차 + 분천 산타마을 당일 기차여행 봉화 분천 산타마을 협곡열차 백두대간 부석사 철암 선암마을 한반도 KTX 청량리 크리스마스 당일 기차 눈"><a class="item" href="https://link.coupang.com/a/jqz5I8VPxc" target="_blank" rel="noopener sponsored nofollow"><img class="thumb" src="img/04.jpg" width="88" height="88" loading="lazy" alt="크리스마스 장식이 된 눈 덮인 기차역 (AI로 만든 연출 이미지)"><div class="body"><span class="num">04</span><p class="title">백두대간 협곡열차 + 분천 산타마을 당일 기차여행</p><p class="desc">청량리역 출발 · 부석사·협곡열차·한반도 지형 · 협곡열차는 화·수 운휴</p><p class="price">125,000원 <small>대인, 12/13 확인. 날짜마다 달라요</small></p></div><span class="go">보러 가기</span></a></li><li data-key="3 03 알프스 아니고 덕유산?! 덕유산 눈꽃 KTX 당일여행 덕유산 무주 구천동 향적봉 설천봉 곤돌라 곤도라 눈꽃 상고대 KTX 금산 겨울 산 기차 눈"><a class="item" href="https://link.coupang.com/a/jlSlaEXEsu" target="_blank" rel="noopener sponsored nofollow"><img class="thumb" src="img/03.jpg" width="88" height="88" loading="lazy" alt="눈 덮인 산을 오르는 곤돌라 (AI로 만든 연출 이미지)"><div class="body"><span class="num">03</span><p class="title">덕유산 눈꽃 KTX 당일여행</p><p class="desc">서울역 07:50 집결 · KTX+곤돌라+점심 포함 · 눈꽃은 날씨에 따라 달라요</p><p class="price">119,000원부터 <small>대인, 월~목. 12/10 확인</small></p></div><span class="go">보러 가기</span></a></li><li data-key="2 02 북유럽 아니고 강원도?! 인제 자작나무숲 당일여행 인제 원대리 자작나무숲 자작나무 속초 중앙시장 양양 낙산사 낙산해변 버스 당일 겨울 숲 눈"><a class="item" href="https://link.coupang.com/a/jlSgpYxVIa" target="_blank" rel="noopener sponsored nofollow"><img class="thumb" src="img/02.jpg" width="88" height="88" loading="lazy" alt="눈 쌓인 자작나무를 올려다본 모습 (AI로 만든 연출 이미지)"><div class="body"><span class="num">02</span><p class="title">인제 자작나무숲 당일여행</p><p class="desc">광화문 07:00 출발 · 속초중앙시장·낙산사 · 숲까지 3.2km, 겨울엔 아이젠 필수</p><p class="price">37,000원 <small>1인, 12/10 확인. 날짜마다 달라요</small></p></div><span class="go">보러 가기</span></a></li><li data-key="1 01 창밖이 전부 바다인 기차 강릉 해안선열차 당일여행 강릉 묵호 동해 안목해변 기차 열차 당일 버스 겨울 바다 기차"><a class="item" href="https://link.coupang.com/a/jhvsIquYiO" target="_blank" rel="noopener sponsored nofollow"><img class="thumb" src="img/01.jpg" width="88" height="88" loading="lazy" alt="눈 쌓인 해안 선로를 달리는 열차 (AI로 만든 연출 이미지)"><div class="body"><span class="num">01</span><p class="title">강릉 해안선열차 당일여행</p><p class="desc">광화문 07:00 출발 · 버스+기차 · 묵호·안목해변 · 점심·입장료는 따로</p><p class="price">38,900원 <small>1인, 12/10 확인. 날짜마다 달라요</small></p></div><span class="go">보러 가기</span></a></li></ul>
+    <p class="empty" id="empty" hidden>찾는 상품이 없어요. 릴스 번호나 지역 이름을 다시 확인해 주세요.</p>
+  </section>
   <footer>
-    가격·출발일·포함 사항은 바뀔 수 있어요. 구매 페이지에서 꼭 다시 확인해 주세요.<br>
-    사진은 AI로 만든 연출 이미지라 실제 풍경·열차·시설과 다를 수 있어요. 눈 풍경은 날씨에 따라 달라요.<br>
-    상품 판매와 환불은 각 판매처가 맡아요. 리마일은 상품을 소개만 해요.
+    가격·출발일·포함 사항은 바뀔 수 있어요. 구매 페이지에서 꼭 다시 확인해 주세요.
   </footer>
 </div>
 <script>
 (function () {
+  [].forEach.call(document.querySelectorAll('.more'), function (b) {
+    b.addEventListener('click', function () {
+      var s = b.closest('.shelf'), open = s.classList.toggle('open');
+      b.textContent = open ? '접기' : '펼쳐보기'; b.setAttribute('aria-expanded', open);
+    });
+  });
   var q = document.getElementById('q'), items = [].slice.call(document.querySelectorAll('#list li'));
   var count = document.getElementById('count'), empty = document.getElementById('empty');
+  var shelves = document.getElementById('shelves'), lt = document.getElementById('lt');
   function run() {
-    var words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean), shown = 0;
+    var v = q.value.trim().toLowerCase(), words = v.split(/\s+/).filter(Boolean), shown = 0;
     items.forEach(function (li) {
       var key = (li.getAttribute('data-key') + ' ' + li.textContent).toLowerCase();
       var ok = words.every(function (w) { return key.indexOf(w) !== -1; });
       li.hidden = !ok; if (ok) shown++;
     });
+    shelves.hidden = !!v;
+    lt.firstChild.nodeValue = v ? '찾은 상품 ' : '전체 목록 ';
     count.textContent = shown + '개';
     empty.hidden = shown !== 0;
+    if (v) lt.scrollIntoView({ block: 'nearest' });
   }
   q.addEventListener('input', run); run();
 })();
