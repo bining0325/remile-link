@@ -4,7 +4,8 @@ import json, html, os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 D = json.load(open('items.json', encoding='utf-8'))
 E = lambda s: html.escape(s, quote=True)
-items = D['items']
+# 게시한 편만 보인다. 'no'는 게시 순서 번호이고, 아직 안 올린 편은 'no'를 비워 둔다(2026-12-15).
+items = sorted((i for i in D['items'] if i['no']), key=lambda i: int(i['no']), reverse=True)
 
 def card(it):
     return (f'<a class="card" href="{E(it["link"])}" target="_blank" rel="noopener sponsored nofollow">'
